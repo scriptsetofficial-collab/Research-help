@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Thesis Co-Pilot | Academic Mentorship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FAF9F6; /* Minimal off-white/cream background */
+            --text-main: #1C2321; /* Deep charcoal for premium readability */
+            --text-muted: #5E6563; /* Slate gray for secondary text */
+            --accent-green: #2E5A44; /* Deep, smart academic forest green */
+            --highlight-bg: rgba(46, 90, 68, 0.08); /* Soft green background tint */
+            --border-color: #E2E8F0;
+            --max-width: 1000px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            padding: 0 24px;
+        }
+
+        /* Container & Grid Setup */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px 0;
+            max-width: 850px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            line-height: 1.25;
+            font-weight: 500;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+        }
+
+        .highlight {
+            color: var(--accent-green);
+            font-style: italic;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* Buttons & Form Controls */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: #ffffff;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            box-shadow: 0 4px 14px rgba(46, 90, 68, 0.2);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background-color: #214232;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 48px;
+            font-weight: 500;
+        }
+
+        /* Core Values / Manifest Section */
+        .manifesto-box {
+            background-color: #ffffff;
+            border-left: 4px solid var(--accent-green);
+            padding: 40px;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            margin-bottom: 40px;
+        }
+
+        .manifesto-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: var(--accent-green);
+        }
+
+        /* Steps Layout */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 10px 30px rgba(46, 90, 68, 0.05);
+        }
+
+        .step-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: rgba(46, 90, 68, 0.15);
+            font-style: italic;
+            position: absolute;
+            top: 20px;
+            right: 32px;
+        }
+
+        .step-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            padding-right: 40px;
+        }
+
+        .step-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-green);
+            font-weight: 600;
+            background: var(--highlight-bg);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        /* Booking Section */
+        .booking-section {
+            text-align: center;
+            background: var(--highlight-bg);
+            border-radius: 16px;
+            padding: 60px 40px;
+            border: none;
+        }
+
+        .booking-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .booking-section p {
+            max-width: 600px;
+            margin: 0 auto 32px auto;
+            color: var(--text-muted);
+        }
+
+        /* Form Styling */
+        .contact-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            z-index: 1000;
+            transition: transform 0.2s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.3rem; }
+            .hero { padding: 60px 0; }
+            .manifesto-box { padding: 24px; }
+            .booking-section h2 { font-size: 1.8rem; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Sana<span>.Rehman</span></div>
+            <div style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">Thesis Mentorship</div>
+        </header>
+
+        <main class="hero">
+            <h1>Save 70% of your thesis writing time. <span class="highlight">Without outsourcing your thinking.</span></h1>
+            <p>An active, weekly academic co-pilot program for MPhil & PhD scholars who have structural ideas and data, but struggle to express them in high-tier, publication-ready academic English.</p>
+            <a href="#book" class="btn-primary">Book a Free 15-Min Brainstorm Session</a>
+        </main>
+
+        <section>
+            <h2 class="section-title">Why I am your Co-Pilot, not your Ghostwriter</h2>
+            <div class="manifesto-box">
+                <h3>The Truth About Ghostwriting</h3>
+                <p>Buying a pre-written, copy-pasted thesis is an academic trap. If you don't actively navigate your data, you won't understand it—meaning you risk failing your final external viva defense. The core essence of your degree is critical thinking. I refuse to take that away from you.</p>
+            </div>
+            <p style="color: var(--text-muted); max-width: 800px; font-size: 1.05rem;">
+                Instead, we work together in an <strong style="color: var(--text-main)">active, weekly partnership</strong>. You bring the core data patterns and literature insights via voice notes or live discussions, and I bring the academic pen. I handle the heavy vocabulary construction, formatting, and stylistic transitions while keeping your mind 100% involved.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="section-title">The Weekly Interactive Workflow</h2>
+            <div class="steps-grid">
+                
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <div class="step-tag">Your Input</div>
+                    <h4>The Live Brain-Dump</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">We hop on a live Zoom, Google Meet, or WhatsApp call. You explain what you are noticing in your literature or data tables using your own plain, comfortable language.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <div class="step-tag">My Turn</div>
+                    <h4>The Structural Synthesis</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">I translate your raw concepts into a bulletproof section outline and a highly-organized matrix, immediately clearing away your writer's block.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <div class="step-tag">The Finish</div>
+                    <h4>High-Tier Academic Polish</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">I write and elevate your arguments into sophisticated academic English, seamlessly wrapping text around statistical indicators ($p$, $t$, $R^2$) to meet international standards.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="book" class="booking-section">
+            <h2>Ready to defend with confidence?</h2>
+            <p>Let's find the core narrative of your current chapter. Click below to schedule a complimentary 15-minute structural discovery call to review your files.</p>
+            
+            <a href="https://calendly.com/scriptsetofficial" target="_blank" class="btn-primary">Select a Date & Time via Calendly</a>
+        </section>
+
+        <section id="ask-question">
+            <div class="contact-form-container">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 16px;">Have a Question?</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                    Struggling with a specific chapter or variable outline? Ask your question below and it will go directly to my inbox.
+                </p>
+                
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="333a34f1-9c23-4bb5-9ffe-76372667252b">
+                    <input type="hidden" name="subject" value="New Thesis Co-Pilot Inquiry">
+                    <input type="checkbox" name="botcheck" id="" style="display: none;">
+
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="e.g., Dr. Asher" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="name@university.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Academic Query</label>
+                        <textarea id="message" name="message" rows="5" class="form-control" placeholder="Describe where you're currently stuck (e.g., methodology formatting, SPSS outputs, structural flow)..." required></textarea>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 32px;">
+                        <button type="submit" class="btn-primary" style="width: 100%;">Submit Inquiry</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Sana Rehman. Academic Co-Pilot Program. Tailored for serious researchers.</p>
+        </footer>
+    </div>
+
+    <a href="https://wa.me/923110130775?text=Hi%20Sana,%20I%27m%20on%20your%20website%20and%20want%20to%20ask%20a%20question%20about%20the%20Thesis%20Co-Pilot%20program." 
+       class="whatsapp-float" 
+       target="_blank" 
+       aria-label="Contact on WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+
+</body>
+</html>
